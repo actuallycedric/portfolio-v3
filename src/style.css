@@ -249,6 +249,14 @@ button {
   image-rendering: pixelated;
 }
 
+/* on phones the cn tower reaches into the links, so centre the hero content
+   in the sky above the skyline (which is 40% of the hero, see skyline.js) */
+@media (max-width: 700px) {
+  .hero {
+    padding-bottom: 40svh;
+  }
+}
+
 .hero-inner {
   position: relative;
   display: flex;
