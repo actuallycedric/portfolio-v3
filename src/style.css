@@ -52,14 +52,11 @@
 @property --m4y { syntax: "<percentage>"; inherits: false; initial-value: 88%; }
 
 .mesh,
-.pill:hover,
-.pill:focus-visible,
 .web .lit > .dot,
 .hub .dot,
 .row summary:hover .row-arrow,
 .row[open] .row-arrow,
-.connections li :hover > .go,
-.carousel-btn:not(:disabled):hover {
+.connections li :hover > .go {
   background:
     radial-gradient(60% 70% at var(--m1x) var(--m1y), var(--lime) 0%, transparent 70%),
     radial-gradient(55% 65% at var(--m2x) var(--m2y), var(--mint) 0%, transparent 70%),
@@ -174,7 +171,7 @@ button {
 }
 
 /* ---------- shapes ----------
-   four hairline svgs (leaf, bloom, lens, links), one per section. strokes stay
+   three hairline svgs (leaf, bloom, links), one per section. strokes stay
    a constant 1.25px at every size; each shape moves on its own slow sine loop. */
 .blob {
   display: block;
@@ -213,12 +210,6 @@ button {
   animation: spin 48s linear infinite;
 }
 
-.lens-dot {
-  transform-box: view-box;
-  transform-origin: 50px 50px;
-  animation: spin 14s linear infinite;
-}
-
 .link-a {
   animation: link-a 6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
 }
@@ -243,9 +234,23 @@ button {
   min-height: 100svh;
   padding: 4rem max(1rem, 4vw);
   text-align: center;
+  position: relative;
+  /* the skyline canvas is sized in whole art pixels, so it can run a few px past the edge */
+  overflow: clip;
+}
+
+/* pinned to the bottom of the hero and scaled up without smoothing. hero-inner
+   is positioned and comes later in the source, so the text paints over it */
+.skyline {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  pointer-events: none;
+  image-rendering: pixelated;
 }
 
 .hero-inner {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -288,9 +293,9 @@ h1 {
 
 .hero-blobs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(0.5rem, 5vw, 5rem);
-  width: min(54rem, 100%);
+  width: min(40.5rem, 100%);
   margin-top: clamp(3.5rem, 10vh, 6.5rem);
 }
 
@@ -325,12 +330,6 @@ h1 {
 
 .hero-blobs a:hover span {
   background-size: 100% 1px;
-}
-
-.hero-note {
-  margin-top: clamp(3rem, 9vh, 5.5rem);
-  font-size: 0.8125rem;
-  color: var(--faint);
 }
 
 /* ---------- sections ---------- */
@@ -384,72 +383,14 @@ h2 {
   text-wrap: balance;
 }
 
-/* little photos dropped into the sentence, slightly askew like stickers */
-.chip {
-  display: inline-block;
-  vertical-align: -0.12em;
-  margin: 0 0.06em;
-  rotate: var(--tilt, 0deg);
-  transition: rotate 0.4s var(--ease);
+/* the statement as labelled lines: a small label over each one */
+.bio {
+  display: grid;
+  gap: clamp(1.75rem, 3.5vw, 2.5rem);
 }
 
-.chip img {
-  width: 1.35em;
-  height: 0.95em;
-  object-fit: cover;
-  border-radius: 0.2em;
-  box-shadow: 0 0.06em 0.2em rgb(0 0 0 / 0.18);
-}
-
-.chip-flag img {
-  width: 1.15em;
-  height: 0.86em;
-  object-fit: cover;
-}
-
-.chip img {
-  transition: scale 0.4s var(--ease);
-}
-
-.chip:hover,
-.chip:focus-visible {
-  rotate: 0deg;
-}
-
-.chip:hover img,
-.chip:focus-visible img {
-  scale: 1.6;
-}
-
-/* a small caption that floats above a chip on hover, e.g. the movie's name */
-.chip[data-label] {
-  position: relative;
-}
-
-.chip[data-label]::after {
-  content: attr(data-label);
-  position: absolute;
-  bottom: calc(100% + 0.55em);
-  left: 50%;
-  padding: 0.4rem 0.7rem;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--bg);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0;
-  line-height: 1.2;
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  translate: -50% 4px;
-  transition: opacity 0.25s, translate 0.35s var(--ease);
-}
-
-.chip[data-label]:hover::after,
-.chip[data-label]:focus-visible::after {
-  opacity: 1;
-  translate: -50% 0;
+.bio dt {
+  margin-bottom: 0.5rem;
 }
 
 /* leaf highlighter behind one phrase */
@@ -482,29 +423,6 @@ h2 {
 .js .glow.drawn {
   background-size: 100% var(--glow-h);
   transition: background-size 0.9s cubic-bezier(0.5, 0, 0.3, 1) 0.4s;
-}
-
-.pill {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  width: fit-content;
-  margin: clamp(2.5rem, 5vw, 3.5rem) auto 0;
-  padding: 0.8rem 1.4rem;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--bg);
-  font-size: 0.875rem;
-  font-weight: 500;
-  transition: color 0.2s;
-}
-
-.pill .arrow {
-  transition: translate 0.35s var(--ease);
-}
-
-.pill:hover .arrow {
-  translate: 3px 0;
 }
 
 /* ---------- places marquee ---------- */
@@ -936,128 +854,6 @@ h2 {
   .node .label {
     font-size: 0.75rem;
   }
-}
-
-/* ---------- photo carousel ---------- */
-.carousel {
-  --fade-l: 0%;
-  --fade-r: 8%;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
-}
-
-.carousel::-webkit-scrollbar {
-  display: none;
-}
-
-.carousel.past-start {
-  --fade-l: 8%;
-}
-
-.carousel.at-end {
-  --fade-r: 0%;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .carousel {
-    cursor: grab;
-  }
-  .carousel.dragging {
-    cursor: grabbing;
-    scroll-snap-type: none;
-    user-select: none;
-  }
-}
-
-/* one photo at a time, centred, with its neighbours peeking in at the sides.
-   the track's side padding lets the first and last photo reach the centre */
-.carousel {
-  container-type: inline-size;
-}
-
-.carousel-track {
-  display: flex;
-  gap: 1rem;
-  width: max-content;
-  padding-inline: 10cqi;
-}
-
-.carousel figure {
-  flex: none;
-  width: 80cqi;
-  scroll-snap-align: center;
-  transition: scale 0.5s var(--ease), opacity 0.5s var(--ease);
-}
-
-.js .carousel figure:not(.current) {
-  scale: 0.9;
-  opacity: 0.45;
-}
-
-.carousel img {
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  border-radius: 0.9rem;
-}
-
-.carousel-controls {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 1.5rem;
-}
-
-.carousel-progress {
-  flex: 1;
-  height: 1px;
-  margin-right: 1rem;
-  overflow: hidden;
-  background: var(--rule);
-}
-
-.carousel-progress span {
-  display: block;
-  width: var(--thumb, 30%);
-  height: 100%;
-  background: var(--ink);
-  transform: translateX(var(--offset, 0%));
-}
-
-.carousel-btn {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 1px solid var(--rule);
-  border-radius: 50%;
-  background: none;
-  color: var(--ink);
-  cursor: pointer;
-  transition: border-color 0.2s, opacity 0.2s;
-}
-
-.carousel-btn:not(:disabled):hover {
-  border-color: transparent;
-}
-
-.carousel-btn svg {
-  width: 1.125rem;
-  height: 1.125rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.carousel-btn:disabled {
-  opacity: 0.3;
-  cursor: default;
 }
 
 /* ---------- connect ---------- */

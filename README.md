@@ -6,7 +6,7 @@ white-field redesign: helvetica neue / inter tight, black "goo" blob shapes, a b
 
 - `index.html` - all page content
 - `src/style.css` - styles (light/dark tokens, leaf mesh, blob animations)
-- `src/main.js` - email copy, spotify card, marquee, carousel, scroll reveals, dock highlighting
+- `src/main.js` - email copy, spotify card, marquee, scroll reveals, dock highlighting
 - `public/icons.svg` - skill icon sprite (from simple-icons, cc0)
 - `public/photos/` - favourite movie artwork
 - `src/theme.js` - light/dark toggle, shared by every page

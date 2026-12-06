@@ -56,6 +56,8 @@
     <main>
       <!-- ---------- home ---------- -->
       <header class="hero" id="home">
+        <!-- pixel-art toronto skyline; drawn and decayed on scroll by src/skyline.js -->
+        <canvas class="skyline" aria-hidden="true"></canvas>
         <div class="hero-inner">
           <h1 class="rise">clarence cesante</h1>
           <p class="hero-sub rise" style="--delay: 80ms">studying computer science @ uoft &middot; class of 2031</p>
@@ -74,38 +76,31 @@
               </a>
             </li>
             <li>
-              <a href="#photos">
-                <svg class="blob shape-lens" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" /><circle cx="50" cy="50" r="22" /><g class="lens-dot"><circle cx="50" cy="36" r="4.5" /></g></svg>
-                <span>photos</span>
-              </a>
-            </li>
-            <li>
               <a href="#connect">
                 <svg class="blob shape-links" viewBox="0 0 100 100" aria-hidden="true"><circle class="link-a" cx="36" cy="50" r="26" /><circle class="link-b" cx="64" cy="50" r="26" /></svg>
                 <span>connect</span>
               </a>
             </li>
           </ul>
-
-          <p class="hero-note rise" style="--delay: 280ms">toronto, canada</p>
         </div>
       </header>
 
       <!-- ---------- about ---------- -->
       <section class="section" id="about">
-        <p class="statement reveal">
-          i'm studying computer science at uoft
-          <span class="chip" style="--tilt: -4deg"><img src="/photos/utsc-architecture.webp" alt="" width="1600" height="1200" /></span>,
-          interested in <mark class="glow">backend systems and dev-ops pipelines</mark>.
-          i enjoy watching movies
-          <span class="chip" style="--tilt: 3deg" data-label="the departed (2006)" tabindex="0"><img src="/photos/the-departed.webp" alt="the departed (2006)" width="300" height="300" /></span>,
-          taking photos
-          <span class="chip" style="--tilt: -2deg"><img src="/photos/flowers.webp" alt="" width="600" height="750" /></span>,
-          and travelling to new cities
-          <span class="chip chip-flag" style="--tilt: 5deg"><img src="/flags/jp.svg" alt="" width="20" height="15" /></span>.
-        </p>
-
-        <a class="pill reveal" href="#connect">say hi <svg class="arrow" aria-hidden="true"><use href="/icons.svg#arrow-right" /></svg></a>
+        <dl class="statement bio reveal">
+          <div>
+            <dt class="eyebrow">goal</dt>
+            <dd>a specialist in computer science at uoft</dd>
+          </div>
+          <div>
+            <dt class="eyebrow">interests</dt>
+            <dd><mark class="glow">backend systems, dev-ops pipelines</mark></dd>
+          </div>
+          <div>
+            <dt class="eyebrow">free time</dt>
+            <dd>watching movies, travelling to new cities, taking photos</dd>
+          </div>
+        </dl>
 
         <div class="places-wrap reveal">
           <p class="eyebrow">places i've been</p>
@@ -238,34 +233,6 @@
             <button class="node skill" type="button" data-skill="react" style="--x: 6%; --y: 82%; --mx: 15%; --my: 58%"><span class="dot"><svg aria-hidden="true"><use href="/icons.svg#react" /></svg></span><span class="label">react</span></button>
             <button class="node skill" type="button" data-skill="html" style="--x: 92%; --y: 88%; --mx: 82%; --my: 92%"><span class="dot"><svg aria-hidden="true"><use href="/icons.svg#html" /></svg></span><span class="label">html &amp; css</span></button>
             <button class="node skill" type="button" data-skill="python" style="--x: 93%; --y: 60%; --mx: 40%; --my: 92%"><span class="dot"><svg aria-hidden="true"><use href="/icons.svg#python" /></svg></span><span class="label">python</span></button>
-          </div>
-        </div>
-      </section>
-
-      <!-- ---------- photos ---------- -->
-      <section class="section" id="photos">
-        <div class="section-head reveal">
-          <svg class="blob shape-lens blob-head" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" /><circle cx="50" cy="50" r="22" /><g class="lens-dot"><circle cx="50" cy="36" r="4.5" /></g></svg>
-          <h2>photos</h2>
-          <p class="sub">shot on my beloved canon eos-m</p>
-        </div>
-
-        <div class="gallery reveal">
-          <div class="carousel" tabindex="0" role="region" aria-label="photos, scroll sideways">
-            <div class="carousel-track">
-              <figure><img src="/photos/food.webp" alt="food with the bros" loading="lazy" draggable="false" /></figure>
-              <figure><img src="/photos/flowers.webp" alt="flowers" loading="lazy" draggable="false" /></figure>
-              <figure><img src="/photos/stay-on-the-path.jpg" alt="stay on the path" loading="lazy" draggable="false" /></figure>
-              <figure><img src="/photos/creek.jpg" alt="creek" loading="lazy" draggable="false" /></figure>
-              <figure><img src="/photos/tremblant.webp" alt="tremblant" loading="lazy" draggable="false" /></figure>
-              <figure><img src="/photos/gondola.webp" alt="gondola" loading="lazy" draggable="false" /></figure>
-              <figure><img src="/photos/lakeview.webp" alt="lakeview" loading="lazy" draggable="false" /></figure>
-            </div>
-          </div>
-          <div class="carousel-controls">
-            <div class="carousel-progress" aria-hidden="true"><span></span></div>
-            <button class="carousel-btn" type="button" data-dir="-1" aria-label="previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7" /></svg></button>
-            <button class="carousel-btn" type="button" data-dir="1" aria-label="next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7" /></svg></button>
           </div>
         </div>
       </section>
