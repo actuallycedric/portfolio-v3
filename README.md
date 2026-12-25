@@ -1,11 +1,11 @@
 # portfolio v4 (prototype)
 
-white-field redesign: helvetica neue / inter tight, black "goo" blob shapes, a bottom dock, and one accent, an animated sage-to-moss leaf mesh gradient. still plain html, css and a few lines of javascript; vite is only the dev server and bundler.
+white-field redesign: helvetica neue / inter tight, black "goo" blob shapes, a bottom dock, and one accent, an animated pink to orange to yellow mesh gradient on greyscale. still plain html, css and a few lines of javascript; vite is only the dev server and bundler.
 
 ## layout
 
 - `index.html` - all page content
-- `src/style.css` - styles (light/dark tokens, leaf mesh, blob animations)
+- `src/style.css` - styles (light/dark tokens, accent mesh, blob animations)
 - `src/main.js` - email copy, spotify card, marquee, scroll reveals, dock highlighting
 - `public/icons.svg` - skill icon sprite (from simple-icons, cc0)
 - `public/photos/` - favourite movie artwork

@@ -1,5 +1,4 @@
 import './theme.js'
-import './skyline.js'
 
 // Email row: copy the address and flash "copied" in place of "copy".
 // navigator.clipboard only exists on https/localhost, so fall back to the
